@@ -414,7 +414,8 @@ test('featured logos are visible without catalog and select the corresponding pr
   const env=page({delayedCatalog:true});
   assert.equal(env.document.querySelectorAll('.featured-provider img').length,10);
   env.releaseCatalog();await env.ready();
-  const airtel=env.document.querySelector('[data-featured-provider="Airtel Tanzania"]');
+  const airtel=env.document.querySelectorAll('[data-featured-provider]').find(node=>node.dataset.featuredProvider==='Airtel Tanzania');
+  assert.ok(airtel);
   airtel.click();
   assert.match(env.get('#recommendation-title').textContent,/Airtel Tanzania/);
   assert.equal(env.get('#country-select').value,'TZ');
