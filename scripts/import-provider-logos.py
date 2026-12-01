@@ -9,7 +9,7 @@ sources = {
     "airtel": ["https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg","https://www.ipetano.co.tz/images/product/20250512091413.png"],
     "vodacom": ["https://cdn.bitrefill.com/content/cn/b_rgb%3AFFFFFF%2Cc_pad%2Ch_600%2Cw_800/v1647396526/vodacom-tanzania.webp","https://images.simplywall.st/asset/logos/vodacom.co.tz?size=200"],
     "yas": ["https://upload.wikimedia.org/wikipedia/commons/f/f2/Yas_Tanzania.svg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Yas_Tanzania.svg/3840px-Yas_Tanzania.svg.png"],
-    "ttcl": ["https://fiber.ttcl.co.tz/application/ttcl_logo.png"],
+    "ttcl": ["https://mir-s3-cdn-cf.behance.net/project_modules/1400/302f9a96118011.5ea73c4c65ae6.png","https://fiber.ttcl.co.tz/application/ttcl_logo.png"],
     "halotel": ["https://upload.wikimedia.org/wikipedia/commons/d/d6/Logo_new_Halotel.png","https://newhope.co.tz/static/images/partners/halotel.png"],
 }
 folder = Path("assets/providers")
