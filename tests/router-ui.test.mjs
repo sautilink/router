@@ -374,7 +374,7 @@ test('Tanzanian providers have current local logo assets and searchable aliases'
   const env=page();
   await env.ready();
   const providers=catalog.providers.filter(x=>x.country==='TZ'&&x.logo);
-  assert.equal(providers.length,5);
+  assert.ok(providers.length>=5);
   for(const p of providers) {
     const bytes=await readFile(new URL('../assets/providers/'+p.logo+'-202612.png',import.meta.url));
     assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
@@ -385,4 +385,17 @@ test('Tanzanian providers have current local logo assets and searchable aliases'
     env.input(query);
     assert.ok(env.get('#setup-suggestions').querySelectorAll('img.provider-logo').some(img=>img.getAttribute('src')==='/assets/providers/'+logo+'-202612.png'),query);
   }
+});
+
+test('each mapped provider has a locally available image regardless of country', async () => {
+ for(const p of catalog.providers.filter(x=>x.logo)){
+  const bytes=await readFile(new URL('../assets/providers/'+p.logo+'-202612.png',import.meta.url));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',p.name);
+ }
+ const env=page();await env.ready();
+ env.get('#country-select').value='KE';env.get('#country-select').dispatch('change');
+ for(const p of catalog.providers.filter(x=>x.country==='KE'&&x.logo)){
+  env.input(p.name);
+  assert.ok(env.get('#setup-suggestions').querySelectorAll('img.provider-logo').some(img=>img.getAttribute('src')==='/assets/providers/'+p.logo+'-202612.png'),p.name);
+ }
 });

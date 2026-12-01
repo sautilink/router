@@ -11,11 +11,20 @@ sources = {
     "yas": ["https://upload.wikimedia.org/wikipedia/commons/f/f2/Yas_Tanzania.svg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Yas_Tanzania.svg/3840px-Yas_Tanzania.svg.png"],
     "ttcl": ["https://mir-s3-cdn-cf.behance.net/project_modules/1400/302f9a96118011.5ea73c4c65ae6.png","https://fiber.ttcl.co.tz/application/ttcl_logo.png"],
     "halotel": ["https://upload.wikimedia.org/wikipedia/commons/d/d6/Logo_new_Halotel.png","https://newhope.co.tz/static/images/partners/halotel.png"],
+    "mtn": ["https://upload.wikimedia.org/wikipedia/commons/2/2a/MTN_2022_logo.svg"],
+    "safaricom": ["https://upload.wikimedia.org/wikipedia/commons/a/a7/Safaricom-logo-png_seeklogo-530479.svg"],
+    "orange": ["https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg"],
+    "liquid": ["https://liquid.tech/wp-content/uploads/2022/12/logo_LIQUID-300x88.png"],
+    "zuku": ["https://zuku.co.tz/logo.png"],
 }
 folder = Path("assets/providers")
 folder.mkdir(parents=True, exist_ok=True)
 def import_one(pair):
     brand, urls = pair
+    path = folder / (brand+"-202612.png")
+    existing = previous.get(brand)
+    if path.is_file() and existing and hashlib.sha256(path.read_bytes()).hexdigest()==existing.get("sha256"):
+        return brand, existing
     for url in urls:
         try:
             print("Downloading",brand,url,flush=True)
@@ -40,6 +49,37 @@ def import_one(pair):
         except Exception as e:
             print("Source failed",brand,str(e),flush=True)
     raise RuntimeError("No reviewed source could be imported: "+brand)
+previous=json.loads((folder/"sources.json").read_text()) if (folder/"sources.json").exists() else {}
+output=dict(previous)
 with ThreadPoolExecutor(max_workers=5) as pool:
-    output=dict(pool.map(import_one,sources.items()))
+    from concurrent.futures import as_completed
+    for future in as_completed([pool.submit(import_one,pair) for pair in sources.items()]):
+        try:
+            brand,entry=future.result(); output[brand]=entry
+        except RuntimeError as e:
+            print("Skipping unavailable source:",e,flush=True)
 (folder/"sources.json").write_text(json.dumps(output,indent=2)+"\n")
+
+# Attach marks only to matching provider brands, and only after import succeeds.
+# Preserve the catalog's existing names, aliases, country and route data.
+import re
+catalog_path=Path("assets/router-catalog.json")
+catalog=catalog_path.read_text()
+rules=[("airtel",r"^Airtel (?!Xstream)",None),("vodacom",r"^Vodacom ",None),("yas",r"^Yas ",None),("ttcl",r"^TTCL$","TZ"),("halotel",r"^Halotel$","TZ"),("mtn",r"^MTN ",None),("safaricom",r"^Safaricom(?: |$)",None),("orange",r"^Orange ",None),("liquid",r"^(Liquid Intelligent Technologies|Raha Liquid Telecom)",None),("zuku",r"^Zuku ",None)]
+def patch_provider(match):
+    raw=match.group(0)
+    p=json.loads(raw)
+    for logo,pattern,country in rules:
+        if logo in output and (folder/(logo+"-202612.png")).is_file() and re.search(pattern,p["name"],re.I) and (country is None or country==p["country"]):
+            p["logo"]=logo
+            break
+    return json.dumps(p,ensure_ascii=False,separators=(",",":"))
+catalog=re.sub(r'\{"name":"[^"\n]+","country":"[A-Z]{2}"[^\n]*?\}(?=,?$)',patch_provider,catalog,flags=re.M)
+catalog_path.write_text(catalog)
+sw_path=Path("sw.js")
+sw=sw_path.read_text()
+for logo in output:
+    asset="/assets/providers/"+logo+"-202612.png"
+    if (folder/(logo+"-202612.png")).is_file() and asset not in sw:
+        sw=sw.replace('  "/assets/router-catalog.json",','  "/assets/router-catalog.json",\n  "'+asset+'",')
+sw_path.write_text(sw)

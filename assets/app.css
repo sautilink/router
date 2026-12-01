@@ -441,3 +441,9 @@ body[data-public-icons] .quick-pick.has-provider-logo,.quick-pick.has-provider-l
 .quick-pick.has-provider-logo:active{transform:scale(.97)}
 @media(max-width:560px){.directory-card-icon.has-provider-logo,.directory-card-icon>.provider-logo{width:52px;height:52px;border-radius:13px}.directory-card:has(.provider-logo){min-height:160px}}
 @media(prefers-reduced-motion:reduce){.quick-pick.has-provider-logo{transition:none}.quick-pick.has-provider-logo:active{transform:none}}
+
+/* Keep all provider tiles aligned even when a source logo is a wide wordmark. */
+.suggestion-button>.provider-logo{flex:none;order:-1}
+#recommendation-title.has-provider-logo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#recommendation-title>.provider-logo{order:-1;margin:0;flex:none}
+#recommendation-title>.provider-logo[hidden]{display:none}

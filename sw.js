@@ -1,4 +1,4 @@
-const CACHE_NAME = "sautilink-router-v6-provider-logos-20261201";
+const CACHE_NAME = "sautilink-router-v6-provider-logos-global-20261201";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -6,13 +6,13 @@ const APP_SHELL = [
   "/manifest.json?v=20261017-1",
   "/assets/brand/system.css",
   "/assets/app.css",
-  "/assets/app.css?v=20261201-1",
+  "/assets/app.css?v=20261201-2",
   "/assets/public-select.css",
   "/assets/public-select.css?v=20261019-1",
   "/assets/public-select.js",
   "/assets/public-select.js?v=20261019-1",
   "/assets/app.js",
-  "/assets/app.js?v=20261201-1",
+  "/assets/app.js?v=20261201-2",
   "/assets/public-icons/icons.css",
   "/assets/public-icons/icons.css?v=20261019-1",
   "/assets/public-icons/icons.js",

@@ -21,6 +21,6 @@ jobs:
         run: |
           git config user.name "SautiLink brand assets"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/providers
-          git diff --cached --quiet || git commit -m "Import reviewed Tanzanian provider brand assets"
+          git add assets/providers assets/router-catalog.json sw.js
+          git diff --cached --quiet || git commit -m "Import reviewed provider marks and catalog mappings"
           git push origin HEAD:main

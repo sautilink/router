@@ -93,10 +93,10 @@
     parent.replaceChildren(source.cloneNode(true));
   }
 
-  const PROVIDER_LOGOS = new Set(["airtel","vodacom","yas","ttcl","halotel"]);
+  const PROVIDER_LOGOS = new Set(["airtel","vodacom","yas","ttcl","halotel","mtn","safaricom","orange","liquid","zuku"]);
   function providerName(item) { return item.displayName || item.name; }
   function appendProviderLogo(parent, item) {
-    if (item.country !== "TZ" || !PROVIDER_LOGOS.has(item.logo)) return false;
+    if (!PROVIDER_LOGOS.has(item.logo)) return false;
     const img = document.createElement("img");
     img.className = "provider-logo";
     img.setAttribute("src", "/assets/providers/" + item.logo + "-202612.png");
@@ -105,7 +105,7 @@
     img.setAttribute("height", "64");
     img.setAttribute("decoding", "async");
     parent.classList.add("has-provider-logo");
-    img.addEventListener("error", () => { img.hidden = true; parent.classList.remove("has-provider-logo"); });
+    img.addEventListener("error", () => { img.hidden = true; parent.classList.remove("has-provider-logo"); appendPublicIcon(parent, item.type === "brand" ? "router" : "globe"); });
     parent.append(img);
     return true;
   }
@@ -540,6 +540,7 @@
     }
 
     appendPublicIcon(elements.matchBadge, "check");
+    elements.recommendationTitle.classList.remove("has-provider-logo");
     if (!appendProviderLogo(elements.recommendationTitle, item)) appendPublicIcon(elements.recommendationTitle, "router", "recommendation-title-icon");
     elements.recommendationCopy.textContent = copy;
     elements.primaryRoute.href = primaryUrl;
