@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install Pillow==11.3.0
+      - run: pip install Pillow==11.3.0 cairosvg==2.8.2
       - run: python scripts/import-provider-logos.py
       - name: Commit locally hosted logo assets
         run: |
