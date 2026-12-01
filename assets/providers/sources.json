@@ -38,5 +38,45 @@
       7087,
       3130
     ]
+  },
+  "safaricom": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Safaricom-logo-png_seeklogo-530479.svg",
+    "sha256": "86ef126f0fad557055d084a76f3fbbe08284ecead1d5b1fa91b380d521def82d",
+    "original_size": [
+      512,
+      512
+    ]
+  },
+  "orange": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg",
+    "sha256": "3856c3422e552eae2a8f94500809c75fd7ad18d3cd921605c4b1eddcf53229f7",
+    "original_size": [
+      512,
+      512
+    ]
+  },
+  "mtn": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/2a/MTN_2022_logo.svg",
+    "sha256": "614a6a3db51bd5fc5b1ea15f69468de98f0f6346f70f20c7fd8d6d9f91e75e57",
+    "original_size": [
+      512,
+      256
+    ]
+  },
+  "liquid": {
+    "source": "https://liquid.tech/wp-content/uploads/2022/12/logo_LIQUID-300x88.png",
+    "sha256": "c4cb88d37d882d76fd69b455fe18ba30d27a549c8148453b48d99a43e90d5db3",
+    "original_size": [
+      300,
+      88
+    ]
+  },
+  "zuku": {
+    "source": "https://zuku.co.tz/logo.png",
+    "sha256": "b3873cd19670730d2d7557e9e7163810b1bf355dd0d1d32908e9a85eb2c50f34",
+    "original_size": [
+      2480,
+      1157
+    ]
   }
 }
