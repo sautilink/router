@@ -649,7 +649,7 @@
   }
 
   function initFeaturedProviders() {
-    $("[data-featured-provider]").forEach(link => {
+    $$("[data-featured-provider]").forEach(link => {
       link.addEventListener("click", event => {
         if (!state.catalog) return;
         const item = state.catalog.providers.find(p => p.name === link.dataset.featuredProvider && p.country === link.dataset.providerCountry);
