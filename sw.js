@@ -1,4 +1,4 @@
-const CACHE_NAME = "sautilink-router-v6-provider-logos-global-20261201";
+const CACHE_NAME = "sautilink-router-v6-provider-logos-global-20261201-r2";
 const APP_SHELL = [
   "/",
   "/index.html",

@@ -399,3 +399,13 @@ test('each mapped provider has a locally available image regardless of country',
   assert.ok(env.get('#setup-suggestions').querySelectorAll('img.provider-logo').some(img=>img.getAttribute('src')==='/assets/providers/'+p.logo+'-202612.png'),p.name);
  }
 });
+
+test('provider marks are included in the offline cache and source registry', async()=>{
+ const sources=JSON.parse(await readFile(new URL('../assets/providers/sources.json',import.meta.url),'utf8'));
+ const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ for(const provider of catalog.providers.filter(p=>p.logo)){
+  assert.ok(sources[provider.logo]?.source,provider.name);
+  assert.ok(worker.includes('/assets/providers/'+provider.logo+'-202612.png'),provider.name);
+ }
+ assert.ok(catalog.providers.filter(p=>p.logo).length>=52);
+});
