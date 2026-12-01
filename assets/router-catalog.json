@@ -92,11 +92,11 @@
     {"id":"dasannetworks","name":"DASAN Networks","aliases":["dasann","dasAN ont"],"mode":"browser","gateways":["192.168.1.1","192.168.100.1"],"supportUrl":"https://www.dasannetworks.com/","note":"Fiber equipment is commonly provisioned by the provider."}
   ],
   "providers": [
-    {"name":"Airtel Tanzania","country":"TZ","aliases":["airtel"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"]},
-    {"name":"Yas Tanzania","country":"TZ","aliases":["tigo","mic tanzania"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"]},
-    {"name":"Vodacom Tanzania","country":"TZ","aliases":["vodacom"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"]},
-    {"name":"Halotel","country":"TZ","aliases":["viettel tanzania"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"]},
-    {"name":"TTCL","country":"TZ","aliases":["tanzania telecommunications corporation"],"gateways":["192.168.1.1","192.168.100.1"],"brands":["huawei","zte","fiberhome"]},
+    {"name":"Airtel Tanzania","country":"TZ","aliases":["airtel","airtel router","airtel 5g"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"],"logo":"airtel"},
+    {"name":"Yas Tanzania","country":"TZ","aliases":["tigo","mic tanzania","yas","yas router","yas fibre","yas fiber","formerly tigo"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"],"logo":"yas","displayName":"Yas (formerly Tigo)"},
+    {"name":"Vodacom Tanzania","country":"TZ","aliases":["vodacom","vodacom router","vodacom fibre","vodacom fiber"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"],"logo":"vodacom"},
+    {"name":"Halotel","country":"TZ","aliases":["viettel tanzania","halotel router","halo fiber","halofiber","halofibre","halotel fibre","halotel fiber","halotel 5g"],"gateways":["192.168.8.1","192.168.1.1"],"brands":["huawei","zte"],"logo":"halotel","displayName":"Halotel Router & Fibre"},
+    {"name":"TTCL","country":"TZ","aliases":["tanzania telecommunications corporation","ttcl fibre","ttcl fiber","t-fiber","t-fibre","faiba"],"gateways":["192.168.1.1","192.168.100.1"],"brands":["huawei","zte","fiberhome"],"logo":"ttcl","displayName":"TTCL Fibre"},
     {"name":"Zuku Tanzania","country":"TZ","aliases":["wananchi"],"gateways":["192.168.0.1","192.168.1.1"],"brands":["technicolor","arris"]},
     {"name":"Liquid Intelligent Technologies Tanzania","country":"TZ","aliases":["liquid telecom"],"gateways":["192.168.1.1","192.168.88.1"],"brands":["mikrotik","huawei"]},
     {"name":"Raha Liquid Telecom","country":"TZ","aliases":["raha"],"gateways":["192.168.1.1","192.168.88.1"],"brands":["mikrotik"]},

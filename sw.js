@@ -1,4 +1,4 @@
-const CACHE_NAME = "sautilink-router-v5-branded-selects-20261019";
+const CACHE_NAME = "sautilink-router-v6-provider-logos-20261201";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -6,13 +6,13 @@ const APP_SHELL = [
   "/manifest.json?v=20261017-1",
   "/assets/brand/system.css",
   "/assets/app.css",
-  "/assets/app.css?v=20261019-2",
+  "/assets/app.css?v=20261201-1",
   "/assets/public-select.css",
   "/assets/public-select.css?v=20261019-1",
   "/assets/public-select.js",
   "/assets/public-select.js?v=20261019-1",
   "/assets/app.js",
-  "/assets/app.js?v=20261019-1",
+  "/assets/app.js?v=20261201-1",
   "/assets/public-icons/icons.css",
   "/assets/public-icons/icons.css?v=20261019-1",
   "/assets/public-icons/icons.js",
@@ -23,6 +23,11 @@ const APP_SHELL = [
   "/assets/router-setup-hero.webp",
   "/assets/router-setup-hero-768.webp",
   "/assets/router-catalog.json",
+  "/assets/providers/airtel-202612.png",
+  "/assets/providers/vodacom-202612.png",
+  "/assets/providers/yas-202612.png",
+  "/assets/providers/ttcl-202612.png",
+  "/assets/providers/halotel-202612.png",
   "/assets/icons/router-logo.png",
   "/assets/icons/router-icon-192.png",
   "/assets/icons/router-icon-512.png",

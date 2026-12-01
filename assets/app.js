@@ -93,6 +93,23 @@
     parent.replaceChildren(source.cloneNode(true));
   }
 
+  const PROVIDER_LOGOS = new Set(["airtel","vodacom","yas","ttcl","halotel"]);
+  function providerName(item) { return item.displayName || item.name; }
+  function appendProviderLogo(parent, item) {
+    if (item.country !== "TZ" || !PROVIDER_LOGOS.has(item.logo)) return false;
+    const img = document.createElement("img");
+    img.className = "provider-logo";
+    img.setAttribute("src", "/assets/providers/" + item.logo + "-202612.png");
+    img.setAttribute("alt", "");
+    img.setAttribute("width", "64");
+    img.setAttribute("height", "64");
+    img.setAttribute("decoding", "async");
+    parent.classList.add("has-provider-logo");
+    img.addEventListener("error", () => { img.hidden = true; parent.classList.remove("has-provider-logo"); });
+    parent.append(img);
+    return true;
+  }
+
   function countryName(code) {
     if (!code) return "Unknown region";
     if (code === "XK") return "Kosovo";
@@ -408,11 +425,11 @@
       const title = document.createElement("strong");
       const subtitle = document.createElement("small");
       const type = document.createElement("small");
-      title.textContent = item.name;
+      title.textContent = providerName(item);
       subtitle.textContent = item.type === "provider" ? countryName(item.country) : item.note || "Router manufacturer";
       type.textContent = item.type;
       copy.append(title, subtitle);
-      appendPublicIcon(button, item.type === "provider" ? "globe" : "router");
+      if (!appendProviderLogo(button, item)) appendPublicIcon(button, item.type === "provider" ? "globe" : "router");
       button.append(copy, type);
       button.addEventListener("pointerdown", (event) => event.preventDefault());
       button.addEventListener("click", () => selectItem(item));
@@ -453,8 +470,8 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "quick-pick";
-      button.textContent = item.name;
-      appendPublicIcon(button, item.type === "provider" ? "globe" : "router");
+      button.textContent = providerName(item);
+      if (!appendProviderLogo(button, item)) appendPublicIcon(button, item.type === "provider" ? "globe" : "router");
       button.addEventListener("click", () => selectItem(item));
       return button;
     }));
@@ -465,7 +482,7 @@
 
   function selectItem(item) {
     state.selection = item;
-    elements.setupSearch.value = item.name;
+    elements.setupSearch.value = providerName(item);
     elements.clearSetupSearch.hidden = false;
     closeSuggestions();
     elements.quickPicks.replaceChildren();
@@ -508,11 +525,11 @@
 
     if (item.type === "provider") {
       elements.matchBadge.textContent = "Provider match";
-      elements.recommendationTitle.textContent = `${item.name} setup recommendation`;
+      elements.recommendationTitle.textContent = `${providerName(item)} setup recommendation`;
       copy = `Based on a ${countryName(item.country)} provider profile. The supplied router model can vary, so try the routes in order.`;
     } else {
       elements.matchBadge.textContent = "Brand match";
-      elements.recommendationTitle.textContent = `${item.name} setup recommendation`;
+      elements.recommendationTitle.textContent = `${providerName(item)} setup recommendation`;
       copy = item.note || "Use this route while connected to the router's local network.";
       if (["app", "cloud", "managed"].includes(item.mode) && item.supportUrl) {
         primaryUrl = item.supportUrl;
@@ -523,7 +540,7 @@
     }
 
     appendPublicIcon(elements.matchBadge, "check");
-    appendPublicIcon(elements.recommendationTitle, "router", "recommendation-title-icon");
+    if (!appendProviderLogo(elements.recommendationTitle, item)) appendPublicIcon(elements.recommendationTitle, "router", "recommendation-title-icon");
     elements.recommendationCopy.textContent = copy;
     elements.primaryRoute.href = primaryUrl;
     elements.primaryRouteLabel.textContent = primaryLabel;
@@ -589,9 +606,9 @@
       subtitle.className = "directory-card-subtitle";
 
       if (state.directoryTab === "providers") {
-        if (!appendPublicIcon(icon, "globe")) icon.textContent = initials(item.name);
+        if (!appendProviderLogo(icon, item) && !appendPublicIcon(icon, "globe")) icon.textContent = initials(item.name);
         type.textContent = "Provider";
-        title.textContent = item.name;
+        title.textContent = providerName(item);
         subtitle.textContent = countryName(item.country);
         card.addEventListener("click", () => chooseFromDirectory({ ...item, type: "provider" }));
       } else if (state.directoryTab === "brands") {

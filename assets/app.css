@@ -427,3 +427,17 @@ body[data-public-icons] .footer-links a .public-icon--nav { width: 14px; height:
   body[data-public-icons] .setup-card h2 { line-height: 1.3; }
   body[data-public-icons] .public-title-icon { width: 22px; height: 22px; margin-inline-end: 6px; }
 }
+
+/* Tanzania network identities: keep original marks on neutral rounded tiles. */
+.provider-logo{display:block;width:40px;height:40px;flex:0 0 auto;object-fit:contain;border-radius:11px;background:#fff;border:1px solid rgb(128 128 128 / 14%);box-sizing:border-box;overflow:hidden}
+.provider-logo[hidden]{display:none}
+.suggestion-button>.provider-logo{width:38px;height:38px;border-radius:10px}
+body[data-public-icons] .quick-pick.has-provider-logo,.quick-pick.has-provider-logo{display:inline-flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;min-height:44px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.quick-pick>.provider-logo{order:-1;width:32px;height:32px;border-radius:9px}
+.directory-card-icon.has-provider-logo{width:64px;height:64px;padding:0;border-radius:15px;background:transparent}
+.directory-card-icon>.provider-logo{width:64px;height:64px;border-radius:15px}
+.directory-card:has(.provider-logo){min-height:183px}
+#recommendation-title>.provider-logo{width:44px;height:44px;display:inline-block;vertical-align:middle;margin-inline-start:10px}
+.quick-pick.has-provider-logo:active{transform:scale(.97)}
+@media(max-width:560px){.directory-card-icon.has-provider-logo,.directory-card-icon>.provider-logo{width:52px;height:52px;border-radius:13px}.directory-card:has(.provider-logo){min-height:160px}}
+@media(prefers-reduced-motion:reduce){.quick-pick.has-provider-logo{transition:none}.quick-pick.has-provider-logo:active{transform:none}}
