@@ -1,0 +1,42 @@
+{
+  "airtel": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg",
+    "sha256": "3175c5772ebbe5267c1f45a0f8da2ea41f50e440ec981a4b7ccd00ca355f4a72",
+    "original_size": [
+      512,
+      515
+    ]
+  },
+  "vodacom": {
+    "source": "https://cdn.bitrefill.com/content/cn/b_rgb%3AFFFFFF%2Cc_pad%2Ch_600%2Cw_800/v1647396526/vodacom-tanzania.webp",
+    "sha256": "ac085fc42ede6c7c12e3b1a09828d0ed1a8882827295191e97fabf05efe64bfe",
+    "original_size": [
+      800,
+      600
+    ]
+  },
+  "yas": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Yas_Tanzania.svg",
+    "sha256": "5e27072c91292cbd4ccfe66d94b2487e3b86503010e2c903bec5eb526df036e4",
+    "original_size": [
+      512,
+      463
+    ]
+  },
+  "ttcl": {
+    "source": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/302f9a96118011.5ea73c4c65ae6.png",
+    "sha256": "d6d30ac8d57b1207f77094c9020fdb9e679b4d3fab5fbb62aa72bfdbfe8de890",
+    "original_size": [
+      1400,
+      1418
+    ]
+  },
+  "halotel": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Logo_new_Halotel.png",
+    "sha256": "862602667646279b12dd5107cded76adc3029b12fec6de033e9343fd7550c4d9",
+    "original_size": [
+      7087,
+      3130
+    ]
+  }
+}
