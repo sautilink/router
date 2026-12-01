@@ -1,0 +1,26 @@
+name: Import reviewed provider logos
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/import-provider-logos.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - run: python scripts/import-provider-logos.py
+      - name: Commit locally hosted logo assets
+        run: |
+          git config user.name "SautiLink brand assets"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/providers
+          git diff --cached --quiet || git commit -m "Import reviewed Tanzanian provider brand assets"
+          git push origin HEAD:main
