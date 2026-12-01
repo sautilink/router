@@ -22,7 +22,9 @@ function withSecurityHeaders(response, pathname) {
   const headers = new Headers(response.headers);
   Object.entries(SECURITY_HEADERS).forEach(([name, value]) => headers.set(name, value));
 
-  if (/\.(?:woff2|png|svg)$/i.test(pathname)) {
+  if (pathname === "/assets/router-catalog.json" || pathname === "/sw.js") {
+    headers.set("Cache-Control", "no-store, max-age=0, must-revalidate");
+  } else if (/\.(?:woff2|png|svg)$/i.test(pathname)) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   } else if (/\.(?:css|js|json)$/i.test(pathname)) {
     headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");

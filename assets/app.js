@@ -648,6 +648,18 @@
     closeSuggestions();
   }
 
+  function initFeaturedProviders() {
+    $("[data-featured-provider]").forEach(link => {
+      link.addEventListener("click", event => {
+        if (!state.catalog) return;
+        const item = state.catalog.providers.find(p => p.name === link.dataset.featuredProvider && p.country === link.dataset.providerCountry);
+        if (!item) return;
+        event.preventDefault();
+        chooseFromDirectory({...item, type:"provider"});
+      });
+    });
+  }
+
   function initDirectory() {
     const tabs = $$('[data-directory-tab]');
     const selectTab = (button) => {
@@ -762,7 +774,7 @@
   }
 
   async function loadCatalog() {
-    const response = await fetch("/assets/router-catalog.json");
+    const response = await fetch("/assets/router-catalog.json?v=20261201-3", { cache: "no-store" });
     if (!response.ok) throw new Error("Catalog could not be loaded");
     const catalog = await response.json();
     if (!["countryCodes", "providers", "brands", "gateways"].every((key) => Array.isArray(catalog?.[key]))) {
@@ -790,6 +802,7 @@
     detectConnection();
     initAssistant();
     initDirectory();
+    initFeaturedProviders();
     initCopyGuide();
     registerServiceWorker();
 

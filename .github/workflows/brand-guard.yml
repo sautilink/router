@@ -53,7 +53,7 @@ jobs:
           robots=Path("robots.txt").read_text(encoding="utf-8")
           assert "OAI-SearchBot" in robots and "Sitemap:" in robots
           sw=Path("sw.js").read_text(encoding="utf-8")
-          assert "sautilink-router-v6" in sw
+          assert "sautilink-router-v7" in sw
           for item in ["/assets/brand/system.css","/assets/app.css","/assets/app.js","/assets/router-catalog.json","/assets/icons/router-logo.png","/assets/icons/router-icon-192.png","/assets/icons/router-icon-512.png","/assets/icons/router-icon-maskable-512.png","/assets/icons/apple-touch-icon.png","/assets/icons/favicon.ico","/assets/fonts/inter/InterVariable.woff2","/assets/fonts/inter/InterVariable-Italic.woff2"]:
               assert item in sw, f"PWA cache missing {item}"
       - uses: actions/setup-node@v4
