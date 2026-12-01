@@ -155,7 +155,7 @@ function page({ savedTheme = null, blockedStorage = false, failedCatalog = false
   const contextGate = deferred();
   const fetch = async (url) => {
     requests.push(url);
-    if (url === '/assets/router-catalog.json?v=20261201-3') {
+    if (url === '/assets/router-catalog.json?v=20261201-4') {
       if (delayedCatalog) await catalogGate.promise;
       if (failedCatalog) return { ok: false };
       return { ok: true, json: async () => structuredClone(catalog) };
@@ -212,7 +212,7 @@ test('catalog controls remain disabled until real catalog data is ready', async 
   assert.equal(env.get('#setup-search').disabled, false);
   assert.equal(env.get('#country-select').value, 'KE');
   assert.ok(env.get('#directory-grid').children.length > 0);
-  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-3', '/api/context']);
+  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-4', '/api/context']);
 });
 
 test('catalog failure gives a usable fallback without enabling broken setup controls', async () => {
@@ -254,7 +254,7 @@ test('official app recommendation and local alternatives retain their original d
   assert.equal(env.get('#primary-route').href, 'https://eero.com/app');
   assert.equal(env.get('#primary-route-label').textContent, 'Open official setup app');
   assert.match(env.get('#local-route-note').textContent, /official product page/);
-  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-3', '/api/context']);
+  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-4', '/api/context']);
 });
 
 test('changing a selected query removes the stale recommendation; empty results stay clear', async () => {

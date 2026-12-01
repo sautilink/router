@@ -7,12 +7,12 @@ for(let n=0;n<12;n++){
  try{
   const r=await fetch(base+"/?verify="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});
   const html=await r.text();
-  if(r.ok&&html.includes("featured-networks-title")&&html.includes("app.js?v=20261201-3")){ready=true;break;}
+  if(r.ok&&html.includes("featured-networks-title")&&html.includes("app.js?v=20261201-4")){ready=true;break;}
  }catch(e){console.log("Probe",e.message);}
  if(n<11)await new Promise(r=>setTimeout(r,5000));
 }
 assert.ok(ready,"Updated production HTML not available");
-const catalog=await fetch(base+"/assets/router-catalog.json?v=20261201-3",{cache:"no-store",signal:AbortSignal.timeout(10000)});
+const catalog=await fetch(base+"/assets/router-catalog.json?v=20261201-4",{cache:"no-store",signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const data=await catalog.json();
 assert.ok(data.providers.filter(p=>p.logo).length>=52);
