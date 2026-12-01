@@ -272,8 +272,8 @@
       const search = document.createElement('input');
       search.type = 'search';
       search.className = 'sl-select-search';
-      search.placeholder = record.select.getAttribute('data-public-select-search-placeholder') || 'Search options';
-      search.setAttribute('aria-label', `Search ${fieldLabel(record.select)}`);
+      search.placeholder = record.select.getAttribute('data-public-select-search-placeholder') || (window.SautiRouterTranslate?.('Search options') || 'Search options');
+      search.setAttribute('aria-label', `${window.SautiRouterTranslate?.('Search options') || 'Search'}: ${fieldLabel(record.select)}`);
       search.setAttribute('role', 'combobox');
       search.setAttribute('aria-controls', record.menuId);
       search.setAttribute('aria-expanded', 'true');
@@ -291,7 +291,7 @@
     const empty = document.createElement('div');
     empty.className = 'sl-select-empty';
     empty.setAttribute('role', 'status');
-    empty.textContent = 'No matching options';
+    empty.textContent = window.SautiRouterTranslate?.('No matching options') || 'No matching options';
     record.empty = empty;
     menu.append(list, empty);
     // Keeping the portal in the same modal also supports browsers that do not
@@ -429,7 +429,7 @@
       descriptions.add(node.id);
       field.setAttribute('aria-describedby', [...descriptions].join(' '));
     }
-    error.node.textContent = field.validationMessage || 'Please check this field.';
+    error.node.textContent = field.validationMessage || window.SautiRouterTranslate?.('Please check this field.') || 'Please check this field.';
     field.setAttribute('aria-invalid', 'true');
     if (records.has(field)) refreshRecord(records.get(field), true);
   }

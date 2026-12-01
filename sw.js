@@ -1,16 +1,16 @@
-const CACHE_NAME = "sautilink-router-v7-provider-visibility-20261201-r2";
+const CACHE_NAME = "sautilink-router-v7-bilingual-20261201";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.json",
   "/manifest.json?v=20261017-1",
   "/assets/brand/system.css",
-  "/assets/app.css?v=20261201-4",
+  "/assets/app.css?v=20261201-5",
   "/assets/public-select.css",
   "/assets/public-select.css?v=20261019-1",
   "/assets/public-select.js",
-  "/assets/public-select.js?v=20261019-1",
-  "/assets/app.js?v=20261201-4",
+  "/assets/public-select.js?v=20261201-5",
+  "/assets/app.js?v=20261201-5",
   "/assets/public-icons/icons.css",
   "/assets/public-icons/icons.css?v=20261019-1",
   "/assets/public-icons/icons.js",
@@ -20,7 +20,7 @@ const APP_SHELL = [
   "/assets/router-theme.js?v=20261017-1",
   "/assets/router-setup-hero.webp",
   "/assets/router-setup-hero-768.webp",
-  "/assets/router-catalog.json?v=20261201-4",
+  "/assets/router-catalog.json?v=20261201-5",
   "/assets/providers/zuku-202612.png",
   "/assets/providers/liquid-202612.png",
   "/assets/providers/mtn-202612.png",
@@ -63,7 +63,7 @@ self.addEventListener("fetch", event => {
         await cache.put(event.request, response.clone());
         return response;
       } catch {
-        return (await cache.match(event.request)) || (await cache.match(event.request.mode === "navigate" ? "/index.html" : "/assets/router-catalog.json?v=20261201-4")) || Response.error();
+        return (await cache.match(event.request)) || (await cache.match(event.request.mode === "navigate" ? "/index.html" : "/assets/router-catalog.json?v=20261201-5")) || Response.error();
       }
     })());
     return;

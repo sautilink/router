@@ -155,7 +155,7 @@ function page({ savedTheme = null, blockedStorage = false, failedCatalog = false
   const contextGate = deferred();
   const fetch = async (url) => {
     requests.push(url);
-    if (url === '/assets/router-catalog.json?v=20261201-4') {
+    if (url === '/assets/router-catalog.json?v=20261201-5') {
       if (delayedCatalog) await catalogGate.promise;
       if (failedCatalog) return { ok: false };
       return { ok: true, json: async () => structuredClone(catalog) };
@@ -212,7 +212,7 @@ test('catalog controls remain disabled until real catalog data is ready', async 
   assert.equal(env.get('#setup-search').disabled, false);
   assert.equal(env.get('#country-select').value, 'KE');
   assert.ok(env.get('#directory-grid').children.length > 0);
-  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-4', '/api/context']);
+  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-5', '/api/context']);
 });
 
 test('catalog failure gives a usable fallback without enabling broken setup controls', async () => {
@@ -254,7 +254,7 @@ test('official app recommendation and local alternatives retain their original d
   assert.equal(env.get('#primary-route').href, 'https://eero.com/app');
   assert.equal(env.get('#primary-route-label').textContent, 'Open official setup app');
   assert.match(env.get('#local-route-note').textContent, /official product page/);
-  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-4', '/api/context']);
+  assert.deepEqual(env.requests, ['/assets/router-catalog.json?v=20261201-5', '/api/context']);
 });
 
 test('changing a selected query removes the stale recommendation; empty results stay clear', async () => {
@@ -420,4 +420,20 @@ test('featured logos are visible without catalog and select the corresponding pr
   assert.match(env.get('#recommendation-title').textContent,/Airtel Tanzania/);
   assert.equal(env.get('#country-select').value,'TZ');
   assert.equal(env.get('#recommendation-title').querySelector('img.provider-logo').getAttribute('src'),'/assets/providers/airtel-202612.png');
+});
+
+test('language switch persists Kiswahili, translates live setup and preserves the chosen provider',async()=>{
+ const env=page();await env.ready();
+ env.pick('safaricom');
+ const before=env.get('#primary-route').href;
+ env.get('#language-switch').click();
+ assert.equal(env.get('#language-switch').getAttribute('aria-pressed'),'true');
+ assert.equal(env.document.documentElement.getAttribute('lang'),'sw');
+ assert.equal(env.storage.get('sautilink-router-language'),'sw');
+ assert.match(env.get('#router-title').textContent,/Wi-Fi yako/);
+ assert.match(env.get('#recommendation-title').textContent,/Pendekezo la mipangilio ya Safaricom/);
+ assert.equal(env.get('#primary-route').href,before);
+ env.get('#language-switch').click();
+ assert.equal(env.document.documentElement.getAttribute('lang'),'en');
+ assert.match(env.get('#recommendation-title').textContent,/Safaricom setup recommendation/);
 });

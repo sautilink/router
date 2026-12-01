@@ -461,3 +461,14 @@ body[data-public-icons] .quick-pick.has-provider-logo,.quick-pick.has-provider-l
 @media(max-width:720px){.featured-networks-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.featured-provider{min-height:108px;font-size:12px}}
 @media(max-width:380px){.featured-networks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.featured-provider{transition:none}.featured-provider:active{transform:none}}
+
+/* Compact two-language segmented switch, with a sliding active pill. */
+.language-switch{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;flex:none;width:82px;height:32px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-raised);color:var(--text-soft);cursor:pointer;font:600 11px/1 Inter,sans-serif;transition:transform .18s ease,border-color .18s ease}
+.language-switch .language-thumb{position:absolute;z-index:-1;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:999px;background:#2563eb;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.language-switch[aria-pressed="true"] .language-thumb{transform:translateX(100%)}
+.language-switch[aria-pressed="false"] .language-en,.language-switch[aria-pressed="true"] .language-sw{color:#fff}
+.language-switch:hover{border-color:var(--primary)}
+.language-switch:active{transform:scale(.96)}
+.language-switch:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:400px){.language-switch{width:76px}.header-actions{gap:2px}}
+@media(prefers-reduced-motion:reduce){.language-switch,.language-switch .language-thumb{transition:none}.language-switch:active{transform:none}}
