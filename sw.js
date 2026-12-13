@@ -1,11 +1,11 @@
-const CACHE_NAME = "sautilink-router-v7-bilingual-20261201";
+const CACHE_NAME = "sautilink-router-v7-faq-layout-20261213";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.json",
   "/manifest.json?v=20261017-1",
   "/assets/brand/system.css",
-  "/assets/app.css?v=20261201-5",
+  "/assets/app.css?v=20261213-1",
   "/assets/public-select.css",
   "/assets/public-select.css?v=20261019-1",
   "/assets/public-select.js",

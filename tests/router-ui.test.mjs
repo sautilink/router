@@ -437,3 +437,19 @@ test('language switch persists Kiswahili, translates live setup and preserves th
  assert.equal(env.document.documentElement.getAttribute('lang'),'en');
  assert.match(env.get('#recommendation-title').textContent,/Safaricom setup recommendation/);
 });
+
+test('FAQ question labels have flexible text layout and separate fixed-size icons', async () => {
+  const css = await readFile(new URL('../assets/app.css', import.meta.url), 'utf8');
+  const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+  const faq = html.match(/<div class="faq-list">([\s\S]*?)<\/div>/)?.[1] || '';
+  assert.equal([...faq.matchAll(/<summary><span data-i18n="[^"]+">[^<]+<\/span><svg[^>]+faq-expand-icon/g)].length, 4);
+  const label = css.match(/\.faq-list summary > span\s*\{([^}]+)\}/)?.[1] || '';
+  assert.match(label, /flex:\s*1 1 auto/);
+  assert.match(label, /min-width:\s*0/);
+  assert.match(label, /overflow-wrap:\s*anywhere/);
+  assert.doesNotMatch(label, /(?:^|;)\s*(?:width|height):/);
+  assert.doesNotMatch(css, /\.faq-list summary span::after/);
+  assert.match(css, /\.faq-list summary > \.faq-expand-icon\s*\{[^}]*flex:\s*0 0 19px/);
+  const stylesheet = html.match(/href="(\/assets\/app\.css\?v=[^"]+)"/)?.[1];
+  assert.ok(stylesheet && sw.includes(stylesheet));
+});
